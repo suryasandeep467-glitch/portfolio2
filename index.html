@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Portfolio</title>
+    <style>
+        /* General Reset & Dark Mode Defaults */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { 
+            background: #0d0d0d; 
+            color: #fff; 
+            line-height: 1.7; 
+            transition: background 0.3s, color 0.3s; 
+        }
+
+        /* Light Mode Styles (Activated by JS) */
+        body.light-mode {
+            background: white;
+            color: black;
+        }
+
+        header {
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100; 
+        }
+        
+        body.light-mode header { background: #f0f0f0; color: black; }
+
+        nav a {
+            margin: 0 15px;
+            color: #00eaff;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        body.light-mode nav a { color: #007bff; }
+
+        section { padding: 80px 25px; max-width: 900px; margin: auto; }
+        h2 { text-align: center; margin-bottom: 20px; color: #00eaff; }
+        
+        body.light-mode h2 { color: #007bff; }
+
+        /* Profile Image Styling */
+        .profile-pic {
+            display: block; width: 150px; height: 150px; border-radius: 50%; 
+            object-fit: cover; margin: 20px auto 30px auto; 
+            border: 4px solid #00eaff;
+            box-shadow: 0 0 15px rgba(0, 234, 255, 0.5);
+        }
+        body.light-mode .profile-pic {
+            border: 4px solid #007bff; box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+        }
+        
+        /* --- NEW: Skills Section Styling --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .skill-tag {
+            background: #00eaff;
+            color: #0d0d0d;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+            white-space: nowrap; /* Prevent wrapping of text inside the tag */
+            transition: background 0.3s;
+        }
+        .skill-tag:hover {
+            background: #00cccc;
+        }
+        
+        body.light-mode .skill-tag {
+            background: #007bff;
+            color: white;
+        }
+        body.light-mode .skill-tag:hover {
+            background: #0056b3;
+        }
+
+
+        /* Project cards */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .card:hover { 
+            background: #222; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        
+        body.light-mode .card {
+            background: #e9e9e9;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        body.light-mode .card:hover { background: #ddd; }
+
+        /* Project Image Styling */
+        .project-image {
+            width: 100%; height: 150px; object-fit: cover; 
+            border-radius: 8px; margin-bottom: 15px; border: 1px solid #333;
+        }
+
+
+        /* Light/Dark Button & Contact Styles (Kept the same) */
+        #toggleDark {
+            margin-top: 20px; padding: 10px 20px; background: #00eaff;
+            color: #000; border: none; border-radius: 5px; font-size: 16px;
+            cursor: pointer; transition: background 0.3s;
+        }
+        #toggleDark:hover { opacity: 0.9; }
+        body.light-mode #toggleDark { background: #007bff; color: white; }
+
+        input, textarea {
+            width: 100%; margin-top: 10px; padding: 10px; border-radius: 5px;
+            border: none; background: #333; color: white;
+        }
+        body.light-mode input, 
+        body.light-mode textarea { background: #fff; color: black; border: 1px solid #ccc; }
+        
+        .send-button {
+            margin-top:10px; padding:10px 20px; background:#00eaff; 
+            border:none; border-radius:5px; cursor: pointer; color: #000;
+            transition: background 0.3s;
+        }
+        body.light-mode .send-button { background: #007bff; color: white; }
+        
+        /* Typing animation cursor */
+        #typing::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>My Portfolio</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a> <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h2>Welcome</h2>
+        <img src="images/port.jpg" alt="Sandeep's Profile Picture" class="profile-pic">
+        
+        <p style="text-align:center; font-size:18px; line-height:1.8;">Hi, I'm Merneedi SuryaSandeep 👋</p>
+        <p style="text-align:center; font-size:18px; line-height:1.8;" id="typing"></p>
+        <div style="text-align:center;">
+            <button id="toggleDark">Toggle Theme</button>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p style="text-align:center; font-size:18px; line-height:1.8; line-height:1.5;">
+            "I have 3 years of experience in Manual Testing, which built a strong foundation in systematic and logical problem-solving. I have successfully transitioned into a Data Analyst role, leveraging my technical skills to find key patterns in data to help the business make smarter choices across various projects."
+        </p>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills-container">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">NumPy</span>
+            <span class="skill-tag">Pandas</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">Excel</span>
+            <span class="skill-tag">Manual Testing</span> 
+            <span class="skill-tag">HTML & CSS</span>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects">
+            
+            <div class="card">
+                <img src="images/speakers.jpg" alt="Screenshot of Flipkart EDA project" class="project-image">
+                <h3>Flipkart Speakers EDA</h3>
+                <p>Performed Exploratory Data Analysis (EDA) on 1000+ speaker listings to uncover key market trends and consumer insights.</p>
+            </div>
+            
+            <div class="card">
+                <img src="images/grocery.jpg" alt="Diagram of Grocery Store SQL database schema" class="project-image">
+                <h3>Grocery Store SQL DB</h3>
+                <p>Designed and implemented a normalized 8-table relational database for a grocery store, demonstrating advanced SQL querying skills.</p>
+            </div>
+            
+            <div class="card">
+                <img src="images/IMDBAnalysis.jpg" alt="Screenshot of Movie Power BI dashboard" class="project-image">
+                <h3>Movie Power BI Dashboard</h3>
+                <p>Developed a dynamic Power BI dashboard featuring KPIs, trend analysis, and interactive visuals for movie industry data.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me +919390161156</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Message" required></textarea>
+            <button type="submit" class="send-button">Send</button> 
+        </form>
+    </section>
+
+    <script>
+        // --- Core JavaScript Logic ---
+
+        // 1. Simple Typing Animation
+        // *** UPDATED TEXT (Intern removed) ***
+        let text = "Manual Tester | Data Analyst"; 
+        let i = 0;
+        const typingElement = document.getElementById("typing");
+
+        function type() {
+            typingElement.innerText = text.slice(0, i++);
+            if (i <= text.length) {
+                setTimeout(type, 80);
+            }
+        }
+        type();
+
+        // 2. Light/Dark Mode Toggle
+        const toggleButton = document.getElementById("toggleDark");
+        const bodyElement = document.body;
+        const lightModeClass = 'light-mode';
+
+        toggleButton.onclick = function() {
+            bodyElement.classList.toggle(lightModeClass);
+            
+            if (bodyElement.classList.contains(lightModeClass)) {
+                toggleButton.innerText = "Switch to Dark";
+            } else {
+                toggleButton.innerText = "Switch to Light";
+            }
+        };
+        
+        // Initialize button text based on default (dark) mode
+        toggleButton.innerText = "Switch to Light";
+        
+        // 3. Simple Form Submission Handling (Optional)
+        document.querySelector('form').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            alert('Thank you for your message! (Simulated submission)');
+            this.reset();
+        });
+
+    </script>
+
+</body>
+</html>
